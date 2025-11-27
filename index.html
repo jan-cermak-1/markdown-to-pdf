@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Markdown to PDF - Convert your markdown to PDF</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <span class="logo-icon">M</span>
+                    <span class="logo-text">New document</span>
+                </div>
+                <button class="new-doc-btn" id="newDocBtn" title="Clear editor">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 20h9"/>
+                        <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="sidebar-content">
+                <h3 class="sidebar-title">Documents</h3>
+                <p class="sidebar-info">Your documents are stored locally in your browser.</p>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main">
+            <!-- Header -->
+            <header class="header">
+                <div class="doc-name">
+                    <label class="doc-name-label">DOCUMENT NAME</label>
+                    <input type="text" class="doc-name-input" id="docName" value="Markdown to PDF">
+                </div>
+                <div class="header-actions">
+                    <button class="download-btn" id="downloadBtn">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                            <polyline points="14 2 14 8 20 8"/>
+                            <line x1="12" y1="18" x2="12" y2="12"/>
+                            <polyline points="9 15 12 18 15 15"/>
+                        </svg>
+                        Download
+                    </button>
+                </div>
+            </header>
+
+            <!-- Editor Area -->
+            <div class="editor-container">
+                <!-- Markdown Editor -->
+                <div class="editor-panel">
+                    <div class="editor-wrapper">
+                        <div class="line-numbers" id="lineNumbers"></div>
+                        <textarea class="editor" id="editor" spellcheck="false"># Markdown to PDF
+
+### Convert your Markdown files to PDF instantly!
+
+To convert your Markdown to PDF simply start by typing in the editor or pasting from your clipboard.
+
+If your Markdown is in a file, clear this content and drop your file into this editor.
+
+> **tip:** click on the pencil icon on the left to clear the editor
+
+## GitHub flavoured styling by default
+
+We use GitHub flavoured styling by default for beautiful PDF output.
+
+### Features
+
+- **Live Preview** - See your changes in real-time
+- **Code Highlighting** - Syntax highlighting for code blocks
+- **Download PDF** - Export to PDF with one click
+
+### Code Example
+
+```javascript
+function greet(name) {
+    console.log(`Hello, ${name}!`);
+}
+
+greet('World');
+```
+
+### Table Example
+
+| Feature | Status |
+|---------|--------|
+| Live Preview | ✅ |
+| PDF Export | ✅ |
+| Syntax Highlighting | ✅ |
+
+---
+
+*Start typing to see your Markdown rendered in real-time!*</textarea>
+                    </div>
+                </div>
+
+                <!-- Preview Panel -->
+                <div class="preview-panel">
+                    <div class="preview-content markdown-body" id="preview"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.0/marked.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
+
